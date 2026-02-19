@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Empathy Engine</title>
+</head>
+<body>
+    <h1>Empathy Engine </h1>
+
+    <form action="/generate" method="post">
+        <textarea name="text" rows="6" cols="60" required></textarea><br><br>
+        <button type="submit">Generate Emotional Voice</button>
+    </form>
+
+    {% if audio_file %}
+        <h3>Generated Audio:</h3>
+        <audio controls>
+            <source src="/{{ audio_file }}" type="audio/mpeg">
+        </audio>
+    {% endif %}
+</body>
+</html>

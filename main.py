@@ -51,5 +51,6 @@ async def generate(request: Request, text: str = Form(...)):
         "request": request,
         "audio_file": final_filename,
         "emotion": emotion,
-        "intensity": round(intensity, 2)
+        "intensity": round(intensity, 2),
+        "text": text
     })

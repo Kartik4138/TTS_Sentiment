@@ -2,7 +2,7 @@ from transformers import pipeline
 
 emotion_classifier = pipeline(
     "text-classification",
-    model="j-hartmann/emotion-english-distilroberta-base",
+    model="cardiffnlp/twitter-roberta-base-emotion",
     top_k=None  
 )
 

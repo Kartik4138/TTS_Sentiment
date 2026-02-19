@@ -1,21 +1,132 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Empathy Engine</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 700px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 28px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            resize: none;
+            font-size: 15px;
+            outline: none;
+            background: #111827;
+            color: #f3f4f6;
+        }
+
+        textarea::placeholder {
+            color: #6b7280;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            opacity: 0.95;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #111827;
+            border-radius: 12px;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 15px;
+            color: #9ca3af;
+            font-size: 14px;
+        }
+    </style>
+
+    <script>
+        function showLoading() {
+            document.getElementById("loading").style.display = "block";
+        }
+    </script>
 </head>
+
 <body>
-    <h1>Empathy Engine </h1>
+    <div class="container">
+        <h1>Empathy Engine 🎙️</h1>
+        <p class="subtitle">
+            Turning text into emotionally intelligent speech.
+        </p>
 
-    <form action="/generate" method="post">
-        <textarea name="text" rows="6" cols="60" required></textarea><br><br>
-        <button type="submit">Generate Emotional Voice</button>
-    </form>
+        <form action="/generate" method="post" onsubmit="showLoading()">
+            <textarea name="text" rows="6" required>{{ text if text else '' }}</textarea>
+            <button type="submit">Generate Emotional Voice</button>
+        </form>
 
-    {% if audio_file %}
-        <h3>Generated Audio:</h3>
-        <audio controls>
-            <source src="/{{ audio_file }}" type="audio/mpeg">
-        </audio>
-    {% endif %}
+        <div id="loading" class="loading">
+            Generating emotionally expressive audio... please wait.
+        </div>
+
+        {% if audio_file %}
+        <div class="result">
+            <h3>Generated Audio</h3>
+            <audio controls autoplay>
+                <source src="/{{ audio_file }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+        {% endif %}
+    </div>
 </body>
 </html>
